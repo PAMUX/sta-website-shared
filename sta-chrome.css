@@ -1,0 +1,224 @@
+/* Scale Through Automation: shared site header and footer (the "chrome")
+   Every page loads this file and sta-chrome.js from GitHub, so the menu and footer
+   are changed once, here, for the whole site. Taken from the final Home page design.
+   Everything is scoped to .sta-chrome so a page's own styles can't change it. */
+
+/* ---------- Colours and fonts (same as the pages) ---------- */
+.sta-root.sta-chrome {
+  --sta-black: #111111;
+  --sta-accent: #E1412A;        /* the exact red in the logo: icons, ticks, highlights */
+  --sta-accent-button: #D63A24; /* a touch darker, so white button text is readable */
+  --sta-accent-dark: #B92E1B;   /* button hover, and red text on white or grey */
+  --sta-accent-tint: #FBE5E0;   /* palest red: pills and tags */
+  --sta-white: #FFFFFF;
+  --sta-section-alt: #F0F0F1;
+  --sta-card-soft: #F7F7F8;
+  --sta-border: #E6E6E6;
+  --sta-border-strong: #D6D6D6;
+  --sta-text-muted: #555555;
+  --sta-text-body: #444444;
+  --sta-text-subtle: #767676;
+  --sta-heading-grey: #8A8A8A;
+
+  /* The fade in the logo's arrow, charcoal to red */
+  --sta-fade: linear-gradient(to top right, #3A2523 0%, #8A2C1E 48%, #E1412A 100%);
+  /* Quiet background that lets the red stand out */
+  --sta-panel-light:
+    radial-gradient(circle at 88% 8%, rgba(225, 65, 42, 0.20), rgba(225, 65, 42, 0) 75%),
+    radial-gradient(circle at 8% 96%, rgba(225, 65, 42, 0.12), rgba(225, 65, 42, 0) 70%),
+    #FCF3F0;
+
+  /* To make the whole site Poppins later, change this one line to: var(--sta-font-heading) */
+  --sta-font-display: 'Crimson Pro', Georgia, serif;
+  --sta-font-heading: 'Poppins', Arial, sans-serif;
+  --sta-font-body: Arial, Helvetica, sans-serif;
+
+  --sta-side: 32px;
+  --sta-space: 96px;
+}
+
+/* ---------- Reset, so GHL's styles don't leak in ---------- */
+.sta-root.sta-chrome,
+.sta-root.sta-chrome *,
+.sta-root.sta-chrome *::before,
+.sta-root.sta-chrome *::after { box-sizing: border-box; }
+
+.sta-root.sta-chrome {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--sta-white);
+  color: var(--sta-black);
+  font-family: var(--sta-font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.sta-root.sta-chrome h1, .sta-root.sta-chrome h2, .sta-root.sta-chrome h3,
+.sta-root.sta-chrome p, .sta-root.sta-chrome ul, .sta-root.sta-chrome ol, .sta-root.sta-chrome li {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: none;
+}
+.sta-root.sta-chrome ul, .sta-root.sta-chrome ol { list-style: none; }
+.sta-root.sta-chrome img { display: block; max-width: 100%; }
+.sta-root.sta-chrome a { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sta-root.sta-chrome a:hover { color: var(--sta-accent-dark); }
+.sta-root.sta-chrome button { margin: 0; font: inherit; cursor: pointer; }
+.sta-root.sta-chrome a:focus-visible,
+.sta-root.sta-chrome button:focus-visible { outline: 3px solid var(--sta-black); outline-offset: 3px; }
+.sta-root.sta-chrome.sta-grey { background: var(--sta-section-alt); }
+.sta-root.sta-chrome .sta-text { color: var(--sta-text-body); line-height: 1.6; text-wrap: pretty; }
+
+/* ---------- The header button and icons ---------- */
+.sta-root.sta-chrome .sta-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sta-accent-button);
+  color: var(--sta-white);
+  font-family: var(--sta-font-heading);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.sta-root.sta-chrome .sta-btn:hover { background: var(--sta-accent-dark); color: var(--sta-white); }
+/* Some older pages add a shine and a magnetic pull to buttons; the header button stays plain, as on Home */
+.sta-root.sta-chrome .sta-btn { position: static; overflow: visible; translate: none; box-shadow: none; transition: background-color 0.2s ease; }
+.sta-root.sta-chrome .sta-btn:hover { box-shadow: none; }
+.sta-root.sta-chrome .sta-btn::after { content: none; }
+.sta-root.sta-chrome .sta-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 767px) {
+  .sta-root.sta-chrome { --sta-side: 20px; --sta-space: 64px; }
+}
+
+/* ---------- Header ---------- */
+/* Holds the header's space while sta-chrome.js draws it, so the page doesn't jump */
+.sta-root.sta-chrome.sta-header:empty { min-height: 79px; border-bottom: 1px solid var(--sta-border); }
+@media (max-width: 479px) { .sta-root.sta-chrome.sta-header:empty { min-height: 61px; } }
+
+/* The header stays at the top while the page scrolls, and slims down a little once you leave the top.
+   Anything placed above it (like the trial page's black bar) scrolls away first.
+   To switch that off, delete the next four rules. */
+.sta-root.sta-chrome.sta-header.sta-js { min-height: 82px; }  /* keeps its place in the page; the script sets the exact height */
+.sta-root.sta-chrome.sta-js .sta-header-top { position: absolute; top: 0; left: 0; right: 0; max-height: 100vh; max-height: 100dvh; }
+.sta-root.sta-chrome.sta-js.sta-scrolled .sta-header-top { position: fixed; }
+.sta-root.sta-chrome.sta-scrolled .sta-header-top { box-shadow: 0 8px 24px rgba(58, 37, 35, 0.1); }
+
+.sta-root.sta-chrome.sta-header { position: relative; z-index: 999; }
+.sta-root.sta-chrome .sta-header-top { background: inherit; border-bottom: 1px solid var(--sta-border); transition: box-shadow 0.25s ease; }
+.sta-root.sta-chrome .sta-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px var(--sta-side);
+  transition: padding 0.25s ease;
+}
+.sta-root.sta-chrome.sta-scrolled .sta-header-bar { padding-top: 9px; padding-bottom: 9px; }
+.sta-root.sta-chrome.sta-scrolled .sta-logo img { height: 38px; }
+.sta-root.sta-chrome .sta-logo { flex: none; display: block; font-family: var(--sta-font-heading); font-size: 14px; text-decoration: none; }
+.sta-root.sta-chrome .sta-logo img { width: auto; height: 46px; transition: height 0.25s ease; }
+.sta-root.sta-chrome .sta-nav { display: flex; align-items: center; gap: 28px; font-family: var(--sta-font-heading); font-size: 15px; font-weight: 500; }
+.sta-root.sta-chrome .sta-nav a { padding: 8px 0; text-decoration: none; }
+.sta-root.sta-chrome .sta-nav-group { position: relative; }
+.sta-root.sta-chrome .sta-nav-toggle { padding: 8px 0; border: 0; background: none; color: inherit; }
+.sta-root.sta-chrome .sta-nav-toggle:hover { color: var(--sta-accent-dark); }
+.sta-root.sta-chrome .sta-nav-drop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -16px;
+  width: 250px;
+  padding: 8px;
+  border: 1px solid var(--sta-border);
+  border-radius: 10px;
+  background: var(--sta-white);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+.sta-root.sta-chrome .sta-nav-drop a { display: block; padding: 10px 12px; border-radius: 6px; }
+.sta-root.sta-chrome .sta-nav-drop a:hover { background: var(--sta-card-soft); }
+.sta-root.sta-chrome .sta-nav-group.sta-open .sta-nav-drop,
+.sta-root.sta-chrome.sta-header:not(.sta-js) .sta-nav-group:focus-within .sta-nav-drop { display: block; }
+.sta-root.sta-chrome .sta-menu-btn { display: none; padding: 8px; border: 0; background: none; color: inherit; line-height: 0; }
+
+/* The logo keeps its space when it shrinks, so the menu stays still */
+@media (min-width: 960px) { .sta-root.sta-chrome .sta-logo { width: 196px; } }
+
+@media (max-width: 959px) {
+  .sta-root.sta-chrome .sta-header-bar { flex-wrap: wrap; }
+  .sta-root.sta-chrome.sta-js .sta-header-top:has(.sta-nav.sta-open) { overflow-y: auto; }
+  .sta-root.sta-chrome .sta-header-cta { margin-left: auto; }
+  .sta-root.sta-chrome .sta-nav { order: 5; flex-direction: column; align-items: stretch; gap: 0; width: 100%; font-size: 17px; }
+  .sta-root.sta-chrome .sta-nav > a { padding: 14px 0; border-top: 1px solid var(--sta-border); }
+  .sta-root.sta-chrome .sta-nav-group { padding-bottom: 8px; }
+  .sta-root.sta-chrome .sta-nav-toggle { display: none; }
+  .sta-root.sta-chrome .sta-nav-drop { display: block; position: static; width: auto; padding: 0; border: 0; box-shadow: none; }
+  .sta-root.sta-chrome .sta-nav-drop a { padding: 12px 0; }
+  .sta-root.sta-chrome.sta-js .sta-menu-btn { display: block; }
+  .sta-root.sta-chrome.sta-js .sta-nav { display: none; }
+  .sta-root.sta-chrome.sta-js .sta-nav.sta-open { display: flex; }
+}
+@media (max-width: 479px) {
+  .sta-root.sta-chrome .sta-header-bar { gap: 10px; }
+  .sta-root.sta-chrome .sta-logo img, .sta-root.sta-chrome.sta-scrolled .sta-logo img { height: 28px; }
+  .sta-root.sta-chrome .sta-header-cta { padding: 10px 11px; font-size: 13px; }
+  .sta-root.sta-chrome .sta-menu-btn { padding: 8px 0 8px 4px; }
+}
+@media (max-width: 349px) {
+  .sta-root.sta-chrome .sta-header-bar { gap: 4px; padding: 14px 12px; }
+  .sta-root.sta-chrome .sta-logo img, .sta-root.sta-chrome.sta-scrolled .sta-logo img { height: 25px; }
+  .sta-root.sta-chrome .sta-header-cta { padding: 9px 8px; font-size: 12px; }
+}
+
+/* Links that jump down the page glide, and stop below the header */
+html:has(.sta-header) { scroll-padding-top: 66px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.sta-header) { scroll-behavior: auto; } }
+
+/* ---------- Footer ---------- */
+.sta-root.sta-chrome .sta-footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 64px var(--sta-side) 40px;
+  font-family: var(--sta-font-heading);
+  font-size: 15px;
+}
+.sta-root.sta-chrome .sta-footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; }
+.sta-root.sta-chrome .sta-footer-brand { flex: 0 1 360px; }
+.sta-root.sta-chrome .sta-footer-logo { width: auto; height: 52px; margin-bottom: 16px; }
+.sta-root.sta-chrome .sta-footer-cols { display: flex; flex-wrap: wrap; gap: 40px 56px; }
+.sta-root.sta-chrome .sta-footer-cols h2 { margin-bottom: 8px; font-family: var(--sta-font-heading); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.sta-root.sta-chrome .sta-footer-cols a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.sta-root.sta-chrome .sta-footer-cols a:hover { text-decoration: underline; }
+.sta-root.sta-chrome .sta-footer-bottom { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--sta-border-strong); font-size: 14px; color: var(--sta-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sta-root.sta-chrome * { transition: none !important; animation: none !important; }
+}
